@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naskah Presentasi — Kasir Mini Market (PBO)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --screen-bg: #fef9c3;
+      --screen-border: #eab308;
+      --screen-text: #713f12;
+      --demo-bg: #ecfdf5;
+      --demo-border: #10b981;
+      --demo-text: #065f46;
+      --code-bg: #e2e8f0;
+      --font-size: 17px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a5f;
+      --screen-bg: #422006;
+      --screen-border: #ca8a04;
+      --screen-text: #fef08a;
+      --demo-bg: #064e3b;
+      --demo-border: #34d399;
+      --demo-text: #a7f3d0;
+      --code-bg: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    /* Sticky Top Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .title-mini {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: 98px;
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scene-title {
+      margin: 0;
+      font-size: 1.08em;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .badge-star {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .screen-box {
+      background: var(--screen-bg);
+      border-left: 4px solid var(--screen-border);
+      color: var(--screen-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      margin-bottom: 12px;
+    }
+
+    .screen-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .demo-box {
+      background: var(--demo-bg);
+      border-left: 4px solid var(--demo-border);
+      color: var(--demo-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      margin: 12px 0 8px;
+    }
+
+    .speech {
+      margin: 0 0 10px;
+    }
+
+    .speech:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p {
+      margin: 8px 0 0;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="title-mini">🎤 Naskah Presentasi PBO</div>
+      <div class="controls">
+        <button class="btn" onclick="changeFont(-2)">A-</button>
+        <button class="btn" onclick="changeFont(2)">A+</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">☀️ Terang</button>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <a class="pill" href="#prep">Persiapan</a>
+      <a class="pill" href="#s1">Scene 1</a>
+      <a class="pill" href="#s2">Scene 2</a>
+      <a class="pill" href="#s3">Scene 3</a>
+      <a class="pill" href="#s4">Scene 4 ⭐</a>
+      <a class="pill" href="#s5">Scene 5 Demo</a>
+      <a class="pill" href="#s6">Penutup</a>
+      <a class="pill" href="#qa">Q&amp;A Dosen</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- PERSIAPAN -->
+    <section class="card" id="prep">
+      <div class="scene-header">
+        <h2 class="scene-title">⚡ Checklist Sebelum Maju</h2>
+        <span class="badge">5–7 menit</span>
+      </div>
+      <ul>
+        <li>Buka 5 tab NetBeans berurutan: <code>Produk</code> → <code>ProdukBiasa</code> → <code>ProdukDiskon</code> → <code>KeranjangBelanja</code> → <code>Main</code>.</li>
+        <li>Perbesar font NetBeans (<code>Alt + Scroll Up</code>) supaya terbaca dari belakang.</li>
+        <li>Pastikan di <code>Main.java</code> baris 5 tertulis <code>public class Main</code> (huruf M besar).</li>
+        <li>Lebarkan panel <strong>Output</strong> di bawah supaya struk tidak terpotong.</li>
+      </ul>
+    </section>
+
+    <!-- SCENE 1 -->
+    <section class="card" id="s1">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 1 — Pembukaan</h2>
+        <span class="badge">30 detik</span>
+      </div>
+      <div class="screen-box">
+        <strong>📺 Layar: Panel Projects NetBeans</strong>
+        Tunjukkan <code>package kasir</code> dengan 5 file class di dalamnya.
+      </div>
+      <p class="speech">
+        "Assalamu'alaikum / Selamat pagi Bapak/Ibu dosen dan teman-teman. Hari ini saya akan mempresentasikan tugas PBO tentang <span class="highlight">Sistem Kasir Mini Market</span>."
+      </p>
+      <p class="speech">
+        "Aplikasi ini dibuat menggunakan Java berbasis console di NetBeans untuk menghitung total belanja sekaligus mendemonstrasikan konsep <span class="highlight">Abstraksi, Enkapsulasi, Pewarisan, dan Polimorfisme</span>."
+      </p>
+      <p class="speech">
+        "Di dalam package <code>kasir</code>, saya membagi program menjadi 5 class: <code>Produk</code>, <code>ProdukBiasa</code>, <code>ProdukDiskon</code>, <code>KeranjangBelanja</code>, dan <code>Main</code>."
+      </p>
+    </section>
+
+    <!-- SCENE 2 -->
+    <section class="card" id="s2">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 2 — Abstract &amp; Enkapsulasi</h2>
+        <span class="badge">1 menit</span>
+      </div>
+      <div class="screen-box">
+        <strong>📺 Layar: Buka <code>Produk.java</code></strong>
+        • Sorot baris 3–6 (<code>abstract class</code> &amp; <code>private</code>)<br />
+        • Sorot baris 8–21 (validasi constructor)<br />
+        • Sorot baris 35 (<code>abstract double hitungHarga()</code>)
+      </div>
+      <p class="speech">
+        "Pertama di <code>Produk.java</code>. Class ini saya buat sebagai <span class="highlight">abstract class</span> karena 'Produk' masih konsep umum yang belum punya cara hitung harga yang pasti—nanti diturunkan ke produk biasa dan produk diskon."
+      </p>
+      <p class="speech">
+        "Di baris 4 sampai 6, atribut <code>nama</code>, <code>harga</code>, dan <code>kategori</code> saya set <code>private</code> sebagai penerapan <span class="highlight">enkapsulasi</span>, jadi datanya hanya bisa dibaca lewat getter."
+      </p>
+      <p class="speech">
+        "Di constructor baris 8 sampai 21 ada <span class="highlight">validasi</span>: nama dan kategori tidak boleh kosong, harga tidak boleh negatif. Kalau salah, program langsung melempar <code>IllegalArgumentException</code>."
+      </p>
+      <p class="speech">
+        "Terakhir di baris 35, ada method <code>abstract double hitungHarga()</code> yang wajib diisi oleh setiap class turunannya."
+      </p>
+    </section>
+
+    <!-- SCENE 3 -->
+    <section class="card" id="s3">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 3 — Inheritance &amp; Override</h2>
+        <span class="badge">1 menit</span>
+      </div>
+      <div class="screen-box">
+        <strong>📺 Layar: <code>ProdukBiasa.java</code> → <code>ProdukDiskon.java</code></strong>
+        • <code>ProdukBiasa</code>: baris 3 (<code>extends Produk</code>) &amp; baris 9–12 (<code>@Override</code>)<br />
+        • <code>ProdukDiskon</code>: baris 4 (<code>diskon</code>), baris 8–10 (validasi 0–100), baris 18–21 (rumus)
+      </div>
+      <p class="speech">
+        "Berikutnya pewarisan atau <span class="highlight">inheritance</span>. Di <code>ProdukBiasa.java</code>, class ini mewarisi <code>Produk</code> dengan <code>extends Produk</code>. Constructor-nya memanggil <code>super(...)</code>, lalu meng-override <code>hitungHarga()</code> dengan mengembalikan harga normal apa adanya."
+      </p>
+      <p class="speech">
+        "Sedangkan di <code>ProdukDiskon.java</code>, saya tambahkan atribut <code>private double diskon</code> dalam persen, dengan validasi harus antara 0 sampai 100. Lalu pada <code>@Override hitungHarga()</code>, rumusnya adalah <code>harga - (harga * diskon / 100)</code>."
+      </p>
+    </section>
+
+    <!-- SCENE 4 -->
+    <section class="card" id="s4">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 4 — Polimorfisme ⭐</h2>
+        <span class="badge badge-star">PALING PENTING</span>
+      </div>
+      <div class="screen-box">
+        <strong>📺 Layar: Buka <code>KeranjangBelanja.java</code></strong>
+        • Sorot baris 8 (<code>ArrayList&lt;Produk&gt;</code>)<br />
+        • Sorot baris 14–19 (<code>tambahProduk</code> tolak <code>null</code>)<br />
+        • <strong>Sorot baris 32–38 (<code>hitungTotal()</code> → <code>p.hitungHarga()</code>)</strong><br />
+        • Sorot baris 21–26 (<code>hapusProduk</code>)
+      </div>
+      <p class="speech">
+        "Nah, bagian inti soal ada di <code>KeranjangBelanja.java</code>. Di baris 8, keranjang menyimpan semua barang dalam satu <code>ArrayList&lt;Produk&gt;</code>. Walaupun objek aslinya berbeda—ada <code>ProdukBiasa</code> dan <code>ProdukDiskon</code>—semuanya masuk lewat <code>tambahProduk(Produk p)</code> yang juga menolak <code>null</code>."
+      </p>
+      <p class="speech">
+        "Perhatikan method <code>hitungTotal()</code> di baris 32 sampai 38. Di sini hanya ada satu loop yang menjumlahkan <code>p.hitungHarga()</code>. <span class="highlight">Tidak ada <code>if</code> atau <code>instanceof</code></span> untuk mengecek jenis produknya."
+      </p>
+      <p class="speech">
+        "Inilah <span class="highlight">polimorfisme dengan dynamic binding</span>: saat program berjalan, Java otomatis memanggil <code>hitungHarga()</code> milik <code>ProdukBiasa</code> atau <code>ProdukDiskon</code> sesuai objek aslinya."
+      </p>
+      <p class="speech">
+        "Keuntungannya, kalau nanti minimarket menambah jenis baru seperti <code>ProdukGrosir</code>, kita cukup buat class turunan baru tanpa perlu mengubah kode <code>KeranjangBelanja</code>. Di sini juga ada fitur <code>hapusProduk(int nomor)</code> jika pembeli batal memesan barang."
+      </p>
+    </section>
+
+    <!-- SCENE 5 -->
+    <section class="card" id="s5">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 5 — Demo Live Output</h2>
+        <span class="badge">1,5 menit</span>
+      </div>
+      <div class="screen-box">
+        <strong>📺 Layar: Run <code>Main.java</code> (<code>Shift + F6</code>) → Fokus ke Output</strong>
+      </div>
+
+      <div class="demo-box">
+        <strong>Langkah 1 (Data Contoh PRD):</strong> Ketik <code>3</code> → Enter, lalu <code>5</code> → Enter.
+      </div>
+      <p class="speech">
+        "Saya pilih menu 3 untuk memuat 4 data contoh soal, lalu menu 5 untuk cetak struk. Bisa dilihat Beras Rp75.000, Minyak diskon 10% jadi Rp18.000, Sabun Rp5.000, dan Biskuit diskon 25% jadi Rp9.000. Totalnya tepat <span class="highlight">Rp107.000</span>."
+      </p>
+
+      <div class="demo-box">
+        <strong>Langkah 2 (Tes Validasi):</strong> Ketik <code>2</code> → Nama: <code>Keripik</code>, Kategori: <code>Makanan</code>, Harga: <code>15000</code>, Diskon: <code>150</code>.
+      </div>
+      <p class="speech">
+        "Sekarang saya uji validasinya dengan diskon 150%. Program tidak crash dan langsung menampilkan pesan <code>Input ditolak: Diskon harus berada di antara 0 sampai 100</code>."
+      </p>
+
+      <div class="demo-box">
+        <strong>Langkah 3 (Tambah Manual &amp; Hapus):</strong><br />
+        • Ketik <code>1</code> → tambah <code>Gula 1 kg</code>, <code>Sembako</code>, <code>18000</code>.<br />
+        • Ketik <code>4</code> → ketik <code>2</code> (hapus Minyak Goreng).<br />
+        • Ketik <code>5</code> → tampilkan struk terbaru, lalu <code>0</code> untuk keluar.
+      </div>
+      <p class="speech">
+        "Kasir juga bisa input barang baru langsung lewat menu 1 atau 2. Kalau pembeli batal membeli barang, pilih menu 4, lihat nomornya di struk—misalnya nomor 2—lalu hapus. Saat struk dicetak lagi, nomor urut dan total bayar otomatis menyesuaikan."
+      </p>
+    </section>
+
+    <!-- SCENE 6 -->
+    <section class="card" id="s6">
+      <div class="scene-header">
+        <h2 class="scene-title">Scene 6 — Penutup</h2>
+        <span class="badge">20 detik</span>
+      </div>
+      <p class="speech">
+        "Sekian presentasi sistem kasir mini market dari saya. Semua fitur—enkapsulasi, validasi, polimorfisme tanpa pengecekan tipe produk, serta input dan hapus produk interaktif—sudah berjalan dengan baik. Jika ada pertanyaan atau masukan dari Bapak/Ibu dosen dan teman-teman, saya persilakan. Terima kasih."
+      </p>
+    </section>
+
+    <!-- Q&A -->
+    <section class="card" id="qa">
+      <div class="scene-header">
+        <h2 class="scene-title">🛡️ Antisipasi Pertanyaan Dosen</h2>
+        <span class="badge">Tap untuk buka</span>
+      </div>
+
+      <details>
+        <summary>1. Kenapa <code>Produk</code> dibuat <code>abstract class</code>, bukan class biasa?</summary>
+        <p>Karena secara konsep tidak ada barang yang hanya 'Produk' tanpa cara hitung harga. Dengan <code>abstract</code>, kita mencegah pembuatan objek <code>new Produk(...)</code> langsung dan memaksa semua turunan mengimplementasikan <code>hitungHarga()</code>.</p>
+      </details>
+
+      <details>
+        <summary>2. Apa bedanya kalau di <code>hitungTotal()</code> pakai <code>if (p instanceof ProdukDiskon)</code>?</summary>
+        <p>Kalau pakai <code>instanceof</code>, itu melanggar polimorfisme. Setiap ada jenis produk baru (misal <code>ProdukGrosir</code>), kita harus terus mengedit <code>KeranjangBelanja</code>. Dengan polimorfisme, <code>KeranjangBelanja</code> tidak perlu diubah sama sekali.</p>
+      </details>
+
+      <details>
+        <summary>3. Kenapa pakai <code>IllegalArgumentException</code>, bukan cuma <code>System.out.println</code>?</summary>
+        <p>Kalau cuma <code>println</code>, objek dengan data salah (misal harga minus atau diskon 200%) tetap terbuat dan masuk keranjang. Dengan <code>throw IllegalArgumentException</code>, objek batal dibuat sehingga data keranjang selalu valid.</p>
+      </details>
+
+      <details>
+        <summary>4. Kenapa di <code>hapusProduk(int nomor)</code> ditulis <code>nomor - 1</code>?</summary>
+        <p>Karena nomor di struk yang dilihat pengguna mulai dari <code>1</code>, sedangkan index <code>ArrayList</code> di Java mulai dari <code>0</code>, jadi harus dikurangi <code>1</code>.</p>
+      </details>
+    </section>
+
+  </div>
+
+  <script>
+    let currentSize = 17;
+    function changeFont(delta) {
+      currentSize = Math.min(26, Math.max(13, currentSize + delta));
+      document.documentElement.style.setProperty('--font-size', currentSize + 'px');
+    }
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Terang' : '🌙 Gelap';
+    }
+  </script>
+</body>
+</html>
